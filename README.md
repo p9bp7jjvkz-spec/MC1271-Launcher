@@ -18,12 +18,14 @@ The setup verifies and extracts the ZIP into `work/`, reuses or downloads Micros
 
 ## Expanded source / 扩展源码
 
-The ZIP now includes the Windows launcher and installer source, portable Java launcher, local account-policy service, Windows admin console, additional historical tests and build scripts. It preserves the Google sign-in implementation. Real credentials, user data, signing material, production deployment and unlicensed assets are not included.
+The ZIP now includes the Windows launcher and installer source, portable Java launcher, local account-policy service, Windows admin console, additional historical tests, build and publishing scripts, and WinGet manifests. Windows WPF glass buttons and elastic effects are included. It preserves the Google sign-in implementation. Real credentials, user data, signing material, production deployment and unlicensed assets are not included.
 
 - **Google 登录：** ZIP 里的 `GOOGLE-SIGN-IN.md` 解释如何给公开版配置自己的桌面 OAuth 客户端。
 - **账号策略服务（在解压后的源码根目录）：** `dotnet build ./windows/account-policy-server/AccountPolicyServer.csproj -c Release`。
 - **Windows 管理台：** `dotnet build ./windows/admin-console/AdminDesk.csproj -c Release`。
 - **Windows 启动器：** 继续用仓库根目录的 `pwsh -NoProfile -File ./build.ps1`。之前已经解压过旧包的话，把旧的 `work/MC1271-Launcher-2.3.61-Source` 目录先改名备份再重新运行；脚本不会覆盖你的本地编辑。
+
+Windows 源码包含 WPF 玻璃按钮、弹性动画与对应的历史回归测试。发布脚本只作历史参考，请不要在普通克隆中运行。
 
 ## 一键编译 / One-command build
 
