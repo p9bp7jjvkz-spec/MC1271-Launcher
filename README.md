@@ -14,7 +14,16 @@ cd MC1271-Launcher
 
 The setup verifies and extracts the ZIP into `work/`, reuses or downloads Microsoft's .NET 10 SDK into the unpacked project's `.tools/`, and restores NuGet dependencies. It does not replace an existing extracted source tree. Open the extracted folder in VS Code or the Windows `.csproj` in Visual Studio. Read the extracted `README.md` or `README.en.md` first.
 
-不发布签名证书、私钥、账号令牌、生产后台或驱动；不会自动导入证书或改系统安全设置。Google OAuth 需用自己的桌面客户端配置。MIT 适用于自有代码及说明，第三方许可和商标另见 [发布说明](PUBLICATION-NOTICES.md) 和 ZIP 内的声明。
+不发布签名证书、私钥、账号令牌、生产后台配置或驱动成品；不会自动导入证书或改系统安全设置。Google OAuth 需用自己的桌面客户端配置。MIT 适用于自有代码及说明，第三方许可和商标另见 [发布说明](PUBLICATION-NOTICES.md) 和 ZIP 内的声明。
+
+## Expanded source / 扩展源码
+
+The ZIP now includes the Windows launcher and installer source, portable Java launcher, local account-policy service, Windows admin console, additional historical tests and build scripts. It preserves the Google sign-in implementation. Real credentials, user data, signing material, production deployment and unlicensed assets are not included.
+
+- **Google 登录：** ZIP 里的 `GOOGLE-SIGN-IN.md` 解释如何给公开版配置自己的桌面 OAuth 客户端。
+- **账号策略服务（在解压后的源码根目录）：** `dotnet build ./windows/account-policy-server/AccountPolicyServer.csproj -c Release`。
+- **Windows 管理台：** `dotnet build ./windows/admin-console/AdminDesk.csproj -c Release`。
+- **Windows 启动器：** 继续用仓库根目录的 `pwsh -NoProfile -File ./build.ps1`。之前已经解压过旧包的话，把旧的 `work/MC1271-Launcher-2.3.61-Source` 目录先改名备份再重新运行；脚本不会覆盖你的本地编辑。
 
 ## 一键编译 / One-command build
 
