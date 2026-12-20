@@ -16,4 +16,26 @@ The setup verifies and extracts the ZIP into `work/`, reuses or downloads Micros
 
 不发布签名证书、私钥、账号令牌、生产后台或驱动；不会自动导入证书或改系统安全设置。Google OAuth 需用自己的桌面客户端配置。MIT 适用于自有代码及说明，第三方许可和商标另见 [发布说明](PUBLICATION-NOTICES.md) 和 ZIP 内的声明。
 
+## 一键编译 / One-command build
+
+克隆后在仓库根目录运行下面的命令。编译器是 **.NET 10 SDK 自带的 Roslyn C# 编译器**；不需要另装 Visual Studio。脚本先校验并解压 ZIP，再复用或下载 SDK、还原 NuGet 依赖并编译。源码 ZIP 不会被修改。
+
+Run from the repository root after cloning. The scripts use the **Roslyn C# compiler bundled in the .NET 10 SDK**. They verify and unpack the ZIP, find or download the SDK, restore NuGet packages, and build. Visual Studio is optional.
+
+| 目标 / Target | 指令 / Command |
+| --- | --- |
+| Windows WPF Release (PowerShell 7) | `pwsh -NoProfile -File ./build.ps1` |
+| Windows WPF Debug | `pwsh -NoProfile -File ./build.ps1 -Configuration Debug` |
+| Windows + portable builds on Windows | `pwsh -NoProfile -File ./build.ps1 -Target All` |
+| Linux / macOS Java Edition Release | `sh ./build.sh Release` |
+| Linux / macOS Java Edition Debug | `sh ./build.sh Debug` |
+
+输出在解压后相应项目的 `bin/Release` 或 `bin/Debug`。这些命令生成启动器，不生成官网签名 EXE/MSI 或 macOS 签名安装包。Linux/macOS 是可移植 Java 版，不是 Windows WPF 版。已经有 SDK 的 Windows 用户可传 `-Dotnet <dotnet.exe 路径> -NoInstall`。
+
+Outputs go to the relevant project's `bin/Release` or `bin/Debug` directory. These are launcher builds, not the official signed Windows installer or a signed macOS package. Linux/macOS build the portable Java Edition launcher, not the Windows WPF client.
+
+本仓库的 ZIP 对应 2.3.61。如要编译历史版本，请使用对应版本源码和它规定的 SDK。例：2.3.55 的源码包解压后，可用 `dotnet build ./launcher/MC1271.Launcher.csproj -c Release`。不要把 2.3.61 的命令脚本当成所有历史版本的启动入口。
+
+For an older release, use its own source archive and required SDK. For example, from the extracted 2.3.55 source root, run `dotnet build ./launcher/MC1271.Launcher.csproj -c Release`. This repository only contains 2.3.61.
+
 [MIT License](LICENSE) · [Publication notices](PUBLICATION-NOTICES.md)
